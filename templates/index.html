@@ -8,6 +8,28 @@
 <body>
   <main>
     <h1>掲示板</h1>
+
+    <h2>新規投稿</h2>
+    {% if errors %}
+    <ul>
+      {% for error in errors %}
+      <li>{{ error }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('index') }}">
+      <div>
+        <label for="name">表示名</label>
+        <input id="name" name="name" type="text" value="{{ name }}">
+      </div>
+      <div>
+        <label for="body">本文</label>
+        <textarea id="body" name="body">{{ body }}</textarea>
+      </div>
+      <button type="submit">投稿する</button>
+    </form>
+
     <h2>投稿一覧</h2>
     {% for post in posts %}
     <article>

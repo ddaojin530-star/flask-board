@@ -1,4 +1,5 @@
-from flask import Flask, abort, render_template
+from datetime import datetime
+from flask import Flask, abort, redirect, render_template, request, url_for
 
 app = Flask(__name__)
 
@@ -9,7 +10,38 @@ posts = [
 
 @app.route("/")
 def index():
-    return render_template("index.html", posts=posts)
+    return render_template("index.html", posts=posts, errors=[], name="", body="")
+
+@app.post("/")
+def create_post():
+    name = request.form.get("name", "").strip()
+    body = request.form.get("body", "").strip()
+
+    errors = []
+    if not name:
+        errors.append("表示名を入力してください。")
+    elif len(name) > 30:
+        errors.append("表示名は30文字以内で入力してください。")
+
+    if not body:
+        errors.append("本文を入力してください。")
+    elif len(body) > 500:
+        errors.append("本文は500文字以内で入力してください。")
+
+    if errors:
+        return render_template("index.html", posts=posts, errors=errors, name=name, body=body), 400
+
+    new_id = len(posts) + 1
+    created_at = datetime.now().strftime("%Y-%m-%d %H:%M")
+
+    new_post = {
+        "id": new_id,
+        "name": name,
+        "body": body,
+        "created_at": created_at,
+    }
+    posts.append(new_post)
+    return redirect(url_for("index"), code=303)
 
 @app.route("/posts/<int:post_id>")
 def detail(post_id):
@@ -19,4 +51,4 @@ def detail(post_id):
     abort(404)
 
 if __name__ == "__main__":
-    app.run(port=8000)
+    app.run(port=8000, debug=True)
