@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/styles.css" />
   <title>掲示板</title>
 </head>
 <body>
@@ -11,7 +12,7 @@
 
     <h2>新規投稿</h2>
     {% if errors %}
-    <ul>
+    <ul class="error-message">
       {% for error in errors %}
       <li>{{ error }}</li>
       {% endfor %}
@@ -34,8 +35,8 @@
     {% for post in posts %}
     <article>
       <h3>{{ post.name }}</h3>
-      <p>{{ post.created_at }}</p>
-      <p>{{ post.body }}</p>
+      <p class="created-at">{{ post.created_at }}</p>
+      <p class="post-body">{{ post.body }}</p>
       <p><a href="posts/{{ post.id }}">投稿を見る</a></p>
     </article>
     {% else %}
